@@ -1,0 +1,14 @@
+**/bin/
+**/obj/
+.vs/
+.vscode/
+*.user
+*.suo
+*.pdb
+**/.dotnet/
+**/.nuget/
+**/packages/
+**/artifacts/
+**/*.WebView2/
+**/paired-devices.json
+**/paired-devices.json.tmp
