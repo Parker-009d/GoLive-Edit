@@ -91,9 +91,14 @@ jobs:
           Write-Host 'Signing trace: exporting certificate files.'
           Export-PfxCertificate -Cert $cert -FilePath $pfx -Password $password | Out-Null
           Export-Certificate -Cert $cert -FilePath $cer | Out-Null
-          Write-Host 'Signing trace: adding trust root without UI prompts.'
-          & certutil.exe -user -f -addstore Root $cer | Out-Null
-          if ($LASTEXITCODE -ne 0) { throw 'CertUtil root import failed.' }
+          Write-Host 'Signing trace: adding trust root through the Windows certificate-store API.'
+          $rootStore = [System.Security.Cryptography.X509Certificates.X509Store]::new([System.Security.Cryptography.X509Certificates.StoreName]::Root, [System.Security.Cryptography.X509Certificates.StoreLocation]::CurrentUser)
+          try {
+            $rootStore.Open([System.Security.Cryptography.X509Certificates.OpenFlags]::ReadWrite)
+            $publicCert = [System.Security.Cryptography.X509Certificates.X509Certificate2]::new($cer)
+            try { $rootStore.Add($publicCert) } finally { $publicCert.Dispose() }
+          } finally { $rootStore.Close() }
+          Write-Host 'Signing trace: trust root added.'
           Write-Host 'Signing trace: running SignTool.'
           & $signtool sign /v /debug /fd SHA256 /f $pfx /p $passwordText $msix
           if ($LASTEXITCODE -ne 0) { throw 'SignTool failed.' }
