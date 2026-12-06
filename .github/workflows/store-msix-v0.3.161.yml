@@ -81,23 +81,33 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'MakeAppx failed.' }
 
           $publisher = 'CN=50A5B27E-E225-4A30-A20B-688823B9F443'
+          Write-Host 'Signing trace: creating temporary certificate.'
           $cert = New-SelfSignedCertificate -Type CodeSigningCert -Subject $publisher -CertStoreLocation Cert:\CurrentUser\My -KeyExportPolicy Exportable -NotAfter (Get-Date).AddDays(2) -HashAlgorithm SHA256
+          Write-Host 'Signing trace: temporary certificate created.'
           $passwordText = [guid]::NewGuid().ToString('N')
           $password = ConvertTo-SecureString -String $passwordText -AsPlainText -Force
           $pfx = Join-Path $PWD 'artifacts/package-signing.pfx'
           $cer = Join-Path $PWD 'artifacts/package-signing.cer'
+          Write-Host 'Signing trace: exporting certificate files.'
           Export-PfxCertificate -Cert $cert -FilePath $pfx -Password $password | Out-Null
           Export-Certificate -Cert $cert -FilePath $cer | Out-Null
-          Import-Certificate -FilePath $cer -CertStoreLocation Cert:\CurrentUser\Root | Out-Null
-          & $signtool sign /fd SHA256 /f $pfx /p $passwordText $msix
+          Write-Host 'Signing trace: adding trust root without UI prompts.'
+          & certutil.exe -user -f -addstore Root $cer | Out-Null
+          if ($LASTEXITCODE -ne 0) { throw 'CertUtil root import failed.' }
+          Write-Host 'Signing trace: running SignTool.'
+          & $signtool sign /v /debug /fd SHA256 /f $pfx /p $passwordText $msix
           if ($LASTEXITCODE -ne 0) { throw 'SignTool failed.' }
+          Write-Host 'Signing trace: SignTool completed.'
           Remove-Item -LiteralPath $pfx -Force
 
+          Write-Host 'Verification trace: checking package signature.'
           $signature = Get-AuthenticodeSignature $msix
           if ($signature.Status -ne 'Valid') { throw "MSIX signature verification failed: $($signature.Status)" }
+          Write-Host 'Verification trace: unpacking package.'
           $roundTrip = Join-Path $PWD 'artifacts/roundtrip'
           & $makeappx.FullName unpack /p $msix /d $roundTrip /o
           if ($LASTEXITCODE -ne 0) { throw 'MSIX unpack verification failed.' }
+          Write-Host 'Verification trace: validating packaged executable hash and manifest.'
           $exe = Join-Path $roundTrip 'GoLivEdit-v0.3.161.exe'
           $actual = (Get-FileHash $exe -Algorithm SHA256).Hash.ToLowerInvariant()
           if ($actual -ne '07e72be946c3cf2a72e11ea771276c2291332184cede1762d63d224e02601b70') { throw "Packaged executable changed: $actual" }
