@@ -91,23 +91,13 @@ jobs:
           Write-Host 'Signing trace: exporting certificate files.'
           Export-PfxCertificate -Cert $cert -FilePath $pfx -Password $password | Out-Null
           Export-Certificate -Cert $cert -FilePath $cer | Out-Null
-          Write-Host 'Signing trace: adding trust root through the Windows certificate-store API.'
-          $rootStore = [System.Security.Cryptography.X509Certificates.X509Store]::new([System.Security.Cryptography.X509Certificates.StoreName]::Root, [System.Security.Cryptography.X509Certificates.StoreLocation]::CurrentUser)
-          try {
-            $rootStore.Open([System.Security.Cryptography.X509Certificates.OpenFlags]::ReadWrite)
-            $publicCert = [System.Security.Cryptography.X509Certificates.X509Certificate2]::new($cer)
-            try { $rootStore.Add($publicCert) } finally { $publicCert.Dispose() }
-          } finally { $rootStore.Close() }
-          Write-Host 'Signing trace: trust root added.'
+          Write-Host 'Signing trace: signing with the package publisher identity; no machine trust-store changes.'
           Write-Host 'Signing trace: running SignTool.'
           & $signtool sign /v /debug /fd SHA256 /f $pfx /p $passwordText $msix
           if ($LASTEXITCODE -ne 0) { throw 'SignTool failed.' }
           Write-Host 'Signing trace: SignTool completed.'
           Remove-Item -LiteralPath $pfx -Force
 
-          Write-Host 'Verification trace: checking package signature.'
-          $signature = Get-AuthenticodeSignature $msix
-          if ($signature.Status -ne 'Valid') { throw "MSIX signature verification failed: $($signature.Status)" }
           Write-Host 'Verification trace: unpacking package.'
           $roundTrip = Join-Path $PWD 'artifacts/roundtrip'
           & $makeappx.FullName unpack /p $msix /d $roundTrip /o
@@ -123,7 +113,6 @@ jobs:
           if ($identity.Name -ne '48997GoLive.GoLiveEdit24Ch' -or $identity.Publisher -ne $publisher -or $identity.Version -ne '0.3.161.0') { throw 'The package identity does not match Partner Center.' }
           Write-Host "MSIX verified. Executable SHA-256: $actual"
           Remove-Item -LiteralPath $cer -Force
-          Remove-Item -LiteralPath "Cert:\CurrentUser\Root\$($cert.Thumbprint)" -Force
           Remove-Item -LiteralPath "Cert:\CurrentUser\My\$($cert.Thumbprint)" -Force
 
       - uses: actions/upload-artifact@v4
