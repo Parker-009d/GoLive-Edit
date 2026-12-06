@@ -9,7 +9,7 @@ permissions:
 jobs:
   package-store-msix:
     runs-on: windows-2022
-    timeout-minutes: 20
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
 
@@ -77,7 +77,7 @@ jobs:
           if (-not (Test-Path $signtool)) { throw 'Matching Windows SDK signtool.exe was not found.' }
 
           $msix = Join-Path $PWD 'artifacts/GoLiveEdit-24Ch-v0.3.161-x64.msix'
-          & $makeappx.FullName pack /d artifacts/package /p $msix /o
+          & $makeappx.FullName pack /d artifacts/package /p $msix /o /nc
           if ($LASTEXITCODE -ne 0) { throw 'MakeAppx failed.' }
 
           $publisher = 'CN=50A5B27E-E225-4A30-A20B-688823B9F443'
