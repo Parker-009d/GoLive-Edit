@@ -32,7 +32,7 @@ jobs:
           Write-Host "Applied selected Option C ICO: $actual"
 
       - name: Restore exact v0.3.161 source
-        run: dotnet restore .\v0.3.161-source\GoLive.Windows.csproj
+        run: dotnet restore .\v0.3.161-source\GoLive.Windows.csproj -r win-x64
 
       - name: Build icon-only v0.3.162 executable
         run: dotnet publish .\v0.3.161-source\GoLive.Windows.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=false -p:Version=0.3.162 -p:AssemblyVersion=0.3.162.0 -p:FileVersion=0.3.162.0 --no-restore -o .\artifacts\publish
