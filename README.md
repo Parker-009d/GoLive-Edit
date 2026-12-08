@@ -5,8 +5,10 @@
 GoLive Edit 24 Ch is a Windows mixing desk for live bands, rehearsals, recording sessions, and streams. Bring up to 24 sources into one clear workspace, shape each channel, add effects where they belong, and keep the stereo mix under control.
 
 ## Downloads
-- [GoLive Edit 24 Ch — v0.3.162 (Windows x64)](https://github.com/Parker-009d/GoLive-Edit/releases/tag/v0.3.162) — 24-channel edition with the selected GoLive icon embedded.
-- [GoLive Edit 2 Ch — v0.2.4 (Windows x64)](https://github.com/Parker-009d/GoLive-Edit/releases/tag/v0.2.4) — 2-channel edition with its selected GoLive icon embedded.edition with its selected GoLive icon embedded.the source](https://github.com/Parker-009d/GoLive-Edit/tree/release/v0.3.161/v0.3.161-source)
+- [GoLive Edit 24 Ch — v0.3.162 (Windows x64)](https://github.com/Parker-009d/GoLive-Edit/releases/tag/v0.3.162) — multichannel edition for bands and larger sessions.
+- [GoLive Edit 2 Ch — v0.2.4 (Windows x64)](https://github.com/Parker-009d/GoLive-Edit/releases/tag/v0.2.4) — compact two-input edition.
+- [Compare the editions](https://parker-009d.github.io/GoLive-Edit/)
+
 
 ![GoLive Edit 24 Ch mixer workspace, showing the processor area, Local Live controls, 24 channel strips, and stereo master](docs/images/golive-edit-24ch-overview.jpg)
 
@@ -27,7 +29,7 @@ GoLive Edit 24 Ch is a Windows mixing desk for live bands, rehearsals, recording
 
 ## Get started
 
-1. Download **GoLiveEdit-v0.3.161.exe** from the [GoLive Edit 24 Ch release page](https://github.com/Parker-009d/GoLive-Edit/releases/tag/v0.3.161).
+1. Download the **GoLive Edit 24 Ch v0.3.162 portable ZIP** from the [release page](https://github.com/Parker-009d/GoLive-Edit/releases/tag/v0.3.162), extract it, and run `GoLivEdit.exe`.
 2. Open the app and choose **WASAPI** or **ASIO**, then select your audio interface and the input channels you want to use.
 3. Bring up one channel at a time. Check its input meter, then set the gate, EQ, compression, and fader while listening to that source.
 4. Add an effect from the **FX** page, raise that channel’s send, and balance the effect return.
@@ -42,9 +44,9 @@ GoLive Edit 24 Ch is a Windows mixing desk for live bands, rehearsals, recording
 
 ## About this release
 
-This is the **24-channel Windows edition, v0.3.161**. It is a separate release from the earlier 2-channel GoLive Edit app, so check the title and channel count before downloading.
+This is the **24-channel Windows edition, v0.3.162**. It is a separate release from the 2-channel GoLive Edit app; check the edition name and channel count before downloading.
 
-- [Download the Windows app](https://github.com/Parker-009d/GoLive-Edit/releases/download/v0.3.161/GoLivEdit-v0.3.161.exe)
+- [Download the Windows app](https://github.com/Parker-009d/GoLive-Edit/releases/download/v0.3.162/GoLiveEdit-24Ch-v0.3.162-portable.zip)
 - [Release information and source archive](https://github.com/Parker-009d/GoLive-Edit/releases/tag/v0.3.161)
 - [Browse the matching v0.3.161 source](https://github.com/Parker-009d/GoLive-Edit/tree/release/v0.3.161/v0.3.161-source)
 
@@ -58,6 +60,10 @@ SHA-256: `07E72BE946C3CF2A72E11EA771276C2291332184CEDE1762D63D224E02601B70`
 ## Source and reuse
 
 The source is published for people who want to inspect how GoLive Edit 24 Ch is put together. A reuse license has not been selected yet; please contact the creator before redistributing or reusing the source.
+
+## Creator and company
+
+GoLive Edit is developed by **Alex Parker** under **GoLive**. The project is built for musicians, live bands, podcasters, and streamers who need practical audio controls for recording and live sound.
 
 ## Share feedback
 
