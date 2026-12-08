@@ -35,7 +35,10 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          $src = Join-Path $PWD 'store-2ch-v0.2.4'
+          $sourceRoot = Join-Path $PWD 'store-2ch-v0.2.4'
+          $projectFile = Get-ChildItem -LiteralPath $sourceRoot -Filter 'GoLive.Windows.csproj' -File -Recurse | Select-Object -First 1
+          if (-not $projectFile) { Get-ChildItem -LiteralPath $sourceRoot -Force | Format-Table Name,Length; throw 'GoLive.Windows.csproj was not found in the extracted source package.' }
+          $src = $projectFile.Directory.FullName
           $out = Join-Path $PWD 'artifacts/app'
           New-Item -ItemType Directory -Force -Path $out | Out-Null
           Push-Location $src
@@ -58,9 +61,13 @@ jobs:
           Copy-Item "$app/Resources" $package -Recurse
           $assets = Join-Path $package 'Assets'
           New-Item -ItemType Directory -Force -Path $assets | Out-Null
-          Copy-Item 'store-2ch-v0.2.4/StoreLogo.png' "$assets/StoreLogo.png"
-          Copy-Item 'store-2ch-v0.2.4/Square150x150Logo.png' "$assets/Square150x150Logo.png"
-          Copy-Item 'store-2ch-v0.2.4/Square44x44Logo.png' "$assets/Square44x44Logo.png"
+          $sourceRoot = Join-Path $PWD 'store-2ch-v0.2.4'
+          $storeLogo = Get-ChildItem -LiteralPath $sourceRoot -Filter 'StoreLogo.png' -File -Recurse | Select-Object -First 1
+          if (-not $storeLogo) { throw 'Store logo assets are missing from the source package.' }
+          $assetRoot = $storeLogo.Directory.FullName
+          Copy-Item (Join-Path $assetRoot 'StoreLogo.png') "$assets/StoreLogo.png"
+          Copy-Item (Join-Path $assetRoot 'Square150x150Logo.png') "$assets/Square150x150Logo.png"
+          Copy-Item (Join-Path $assetRoot 'Square44x44Logo.png') "$assets/Square44x44Logo.png"
           $manifest = @'
           <?xml version="1.0" encoding="utf-8"?>
           <Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10" xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10" xmlns:desktop="http://schemas.microsoft.com/appx/manifest/desktop/windows10" xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities" IgnorableNamespaces="uap desktop rescap">
