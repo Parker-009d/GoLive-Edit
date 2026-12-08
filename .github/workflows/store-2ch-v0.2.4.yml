@@ -79,31 +79,16 @@ jobs:
           '@
           Set-Content -LiteralPath "$package/AppxManifest.xml" -Value $manifest -Encoding utf8
 
-      - name: Create and verify the identity-matched MSIX
+      - name: Create and verify the Store MSIX
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
           $kits = Join-Path ([Environment]::GetFolderPath('ProgramFilesX86')) 'Windows Kits\10\bin'
           $makeappx = Get-ChildItem $kits -Filter makeappx.exe -Recurse | Where-Object { $_.FullName.EndsWith('\x64\makeappx.exe') } | Sort-Object { [version]$_.Directory.Parent.Name } -Descending | Select-Object -First 1
           if (-not $makeappx) { throw 'Windows SDK makeappx.exe was not found.' }
-          $signtool = Join-Path $makeappx.DirectoryName 'signtool.exe'
-          if (-not (Test-Path $signtool)) { throw 'Matching Windows SDK signtool.exe was not found.' }
           $msix = Join-Path $PWD 'artifacts/GoLiveEdit-2Ch-v0.2.4-x64.msix'
           & $makeappx.FullName pack /d artifacts/package /p $msix /o
           if ($LASTEXITCODE -ne 0) { throw 'MakeAppx failed.' }
-          $publisher = 'CN=50A5B27E-E225-4A30-A20B-688823B9F443'
-          $cert = New-SelfSignedCertificate -Type CodeSigningCert -Subject $publisher -CertStoreLocation Cert:\CurrentUser\My -KeyExportPolicy Exportable -NotAfter (Get-Date).AddDays(2) -HashAlgorithm SHA256
-          $passwordText = [guid]::NewGuid().ToString('N')
-          $password = ConvertTo-SecureString -String $passwordText -AsPlainText -Force
-          $pfx = Join-Path $PWD 'artifacts/package-signing.pfx'
-          $cer = Join-Path $PWD 'artifacts/package-signing.cer'
-          Export-PfxCertificate -Cert $cert -FilePath $pfx -Password $password | Out-Null
-          Export-Certificate -Cert $cert -FilePath $cer | Out-Null
-          Import-Certificate -FilePath $cer -CertStoreLocation Cert:\CurrentUser\Root | Out-Null
-          & $signtool sign /fd SHA256 /f $pfx /p $passwordText $msix
-          if ($LASTEXITCODE -ne 0) { throw 'SignTool failed.' }
-          $signature = Get-AuthenticodeSignature $msix
-          if ($signature.Status -ne 'Valid') { throw "Signature verification failed: $($signature.Status)" }
           $roundTrip = Join-Path $PWD 'artifacts/roundtrip'
           & $makeappx.FullName unpack /p $msix /d $roundTrip /o
           if ($LASTEXITCODE -ne 0) { throw 'MSIX unpack verification failed.' }
@@ -112,12 +97,8 @@ jobs:
           $ns = [System.Xml.XmlNamespaceManager]::new($manifest.NameTable)
           $ns.AddNamespace('f','http://schemas.microsoft.com/appx/manifest/foundation/windows10')
           $identity = $manifest.SelectSingleNode('/f:Package/f:Identity',$ns)
-          if ($identity.Name -ne '48997GoLive.GoLiveEdit' -or $identity.Publisher -ne $publisher -or $identity.Version -ne '0.2.4.0') { throw 'MSIX identity/version does not match the Store listing.' }
-          Write-Host "Verified package: $($identity.Name) v$($identity.Version), remote resources, 2ch VST, and refreshed app tiles."
-          Remove-Item $pfx,$cer -Force
-          Remove-Item "Cert:\CurrentUser\Root\$($cert.Thumbprint)" -Force -ErrorAction SilentlyContinue
-          Remove-Item "Cert:\CurrentUser\My\$($cert.Thumbprint)" -Force -ErrorAction SilentlyContinue
-
+          if ($identity.Name -ne '48997GoLive.GoLiveEdit' -or $identity.Publisher -ne 'CN=50A5B27E-E225-4A30-A20B-688823B9F443' -or $identity.Version -ne '0.2.4.0') { throw 'MSIX identity/version does not match the Store listing.' }
+          Write-Host "Verified Store package identity $($identity.Name) version $($identity.Version), remote UI, OBS VST, and updated tile assets. Store will sign the package."
       - uses: actions/upload-artifact@v4
         with:
           name: GoLiveEdit-2Ch-Store-MSIX-v0.2.4
