@@ -1,0 +1,148 @@
+name: Build GoLive Edit 24 Ch v0.3.162 icon update
+
+on:
+  push:
+    branches:
+      - store/24ch-icon-v0.3.162
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package-store-msix:
+    runs-on: windows-2022
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Apply selected 24-channel icon to exact v0.3.161 source
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $encoded = Get-Content -LiteralPath 'store-artwork/GoLive-24Ch-Option-C.ico.b64' -Raw
+          $icon = [Convert]::FromBase64String($encoded)
+          [IO.File]::WriteAllBytes('v0.3.161-source/Resources/GoLive.ico', $icon)
+          $actual = (Get-FileHash 'v0.3.161-source/Resources/GoLive.ico' -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($actual -ne 'eaa2a7339db9617776087afb019ca1c8386c4949637d000e2fa529b83895d26e') { throw "Unexpected app icon: $actual" }
+          Write-Host "Applied selected Option C ICO: $actual"
+
+      - name: Restore exact v0.3.161 source
+        run: dotnet restore .\v0.3.161-source\GoLive.Windows.csproj
+
+      - name: Build icon-only v0.3.162 executable
+        run: dotnet publish .\v0.3.161-source\GoLive.Windows.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=false -p:Version=0.3.162 -p:AssemblyVersion=0.3.162.0 -p:FileVersion=0.3.162.0 --no-restore -o .\artifacts\publish
+
+      - name: Verify executable version and embedded icon
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $exe = Get-Item '.\artifacts\publish\GoLivEdit.exe'
+          $version = [Diagnostics.FileVersionInfo]::GetVersionInfo($exe.FullName)
+          if ($version.FileVersion -ne '0.3.162.0') { throw "Expected 0.3.162.0, got $($version.FileVersion)" }
+          $icon = [Drawing.Icon]::ExtractAssociatedIcon($exe.FullName)
+          if (-not $icon) { throw 'The executable does not expose an application icon resource.' }
+          $bitmap = $icon.ToBitmap()
+          if ($bitmap.Width -lt 32 -or $bitmap.Height -lt 32) { throw "Embedded icon is unexpectedly small: $($bitmap.Width)x$($bitmap.Height)" }
+          Write-Host "Built GoLivEdit.exe $($version.FileVersion) with application icon resource."
+          Get-FileHash $exe.FullName -Algorithm SHA256
+          $bitmap.Dispose()
+          $icon.Dispose()
+
+      - name: Create MSIX with matching tile art
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $package = Join-Path $PWD 'artifacts/package'
+          $assets = Join-Path $package 'Assets'
+          New-Item -ItemType Directory -Force -Path $assets | Out-Null
+          Copy-Item '.\artifacts\publish\GoLivEdit.exe' (Join-Path $package 'GoLivEdit-v0.3.162.exe')
+
+          Add-Type -AssemblyName System.Drawing
+          $icon = [System.Drawing.Icon]::new((Join-Path $PWD 'v0.3.161-source/Resources/GoLive.ico'))
+          foreach ($size in @(44, 50, 150)) {
+            $bitmap = [System.Drawing.Bitmap]::new($size, $size)
+            $graphics = [System.Drawing.Graphics]::FromImage($bitmap)
+            $graphics.Clear([System.Drawing.Color]::Transparent)
+            $graphics.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::HighQuality
+            $graphics.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
+            $graphics.DrawIcon($icon, [System.Drawing.Rectangle]::new(0, 0, $size, $size))
+            $name = if ($size -eq 50) { 'StoreLogo.png' } elseif ($size -eq 150) { 'Square150x150Logo.png' } else { 'Square44x44Logo.png' }
+            $bitmap.Save((Join-Path $assets $name), [System.Drawing.Imaging.ImageFormat]::Png)
+            $graphics.Dispose()
+            $bitmap.Dispose()
+          }
+          $icon.Dispose()
+
+          $manifest = @'
+          <?xml version="1.0" encoding="utf-8"?>
+          <Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10" xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10" xmlns:desktop="http://schemas.microsoft.com/appx/manifest/desktop/windows10" xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities" IgnorableNamespaces="uap desktop rescap">
+            <Identity Name="48997GoLive.GoLiveEdit24Ch" Publisher="CN=50A5B27E-E225-4A30-A20B-688823B9F443" Version="0.3.162.0" ProcessorArchitecture="x64" />
+            <Properties><DisplayName>GoLive Edit 24 Ch</DisplayName><PublisherDisplayName>GoLive</PublisherDisplayName><Logo>Assets\StoreLogo.png</Logo></Properties>
+            <Dependencies><TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.19041.0" MaxVersionTested="10.0.26100.0" /></Dependencies>
+            <Resources><Resource Language="en-us" /></Resources>
+            <Applications>
+              <Application Id="GoLivEdit" Executable="GoLivEdit-v0.3.162.exe" EntryPoint="Windows.FullTrustApplication">
+                <uap:VisualElements DisplayName="GoLive Edit 24 Ch" Description="24-channel mixer for live bands, recording, and streaming" BackgroundColor="#101214" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png" />
+                <Extensions><desktop:Extension Category="windows.fullTrustProcess" Executable="GoLivEdit-v0.3.162.exe" EntryPoint="Windows.FullTrustApplication"><desktop:FullTrustProcess /></desktop:Extension></Extensions>
+              </Application>
+            </Applications>
+            <Capabilities><Capability Name="internetClient" /><Capability Name="privateNetworkClientServer" /><rescap:Capability Name="runFullTrust" /><DeviceCapability Name="microphone" /></Capabilities>
+          </Package>
+          '@
+          Set-Content -LiteralPath (Join-Path $package 'AppxManifest.xml') -Value $manifest -Encoding utf8
+
+      - name: Build, sign, and validate MSIX
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $kits = Join-Path ([Environment]::GetFolderPath('ProgramFilesX86')) 'Windows Kits\10\bin'
+          $makeappx = Get-ChildItem $kits -Filter makeappx.exe -Recurse | Where-Object { $_.FullName.EndsWith('\x64\makeappx.exe') } | Sort-Object { [version]$_.Directory.Parent.Name } -Descending | Select-Object -First 1
+          if (-not $makeappx) { throw 'Windows SDK makeappx.exe was not found.' }
+          $signtool = Join-Path $makeappx.DirectoryName 'signtool.exe'
+          if (-not (Test-Path $signtool)) { throw 'Matching Windows SDK signtool.exe was not found.' }
+
+          $msix = Join-Path $PWD 'artifacts/GoLiveEdit-24Ch-v0.3.162-x64.msix'
+          & $makeappx.FullName pack /d artifacts/package /p $msix /o /nc
+          if ($LASTEXITCODE -ne 0) { throw 'MakeAppx failed.' }
+
+          $publisher = 'CN=50A5B27E-E225-4A30-A20B-688823B9F443'
+          $cert = New-SelfSignedCertificate -Type CodeSigningCert -Subject $publisher -CertStoreLocation Cert:\CurrentUser\My -KeyExportPolicy Exportable -NotAfter (Get-Date).AddDays(2) -HashAlgorithm SHA256
+          $passwordText = [guid]::NewGuid().ToString('N')
+          $password = ConvertTo-SecureString -String $passwordText -AsPlainText -Force
+          $pfx = Join-Path $PWD 'artifacts/package-signing.pfx'
+          $cer = Join-Path $PWD 'artifacts/package-signing.cer'
+          Export-PfxCertificate -Cert $cert -FilePath $pfx -Password $password | Out-Null
+          Export-Certificate -Cert $cert -FilePath $cer | Out-Null
+          & $signtool sign /v /debug /fd SHA256 /f $pfx /p $passwordText $msix
+          if ($LASTEXITCODE -ne 0) { throw 'SignTool failed.' }
+          Remove-Item -LiteralPath $pfx -Force
+
+          $roundTrip = Join-Path $PWD 'artifacts/roundtrip'
+          & $makeappx.FullName unpack /p $msix /d $roundTrip /o
+          if ($LASTEXITCODE -ne 0) { throw 'MSIX unpack verification failed.' }
+          $exe = Join-Path $roundTrip 'GoLivEdit-v0.3.162.exe'
+          $fileVersion = [Diagnostics.FileVersionInfo]::GetVersionInfo($exe).FileVersion
+          if ($fileVersion -ne '0.3.162.0') { throw "Packaged EXE has wrong version: $fileVersion" }
+          [xml]$manifest = Get-Content (Join-Path $roundTrip 'AppxManifest.xml')
+          $ns = [System.Xml.XmlNamespaceManager]::new($manifest.NameTable)
+          $ns.AddNamespace('f', 'http://schemas.microsoft.com/appx/manifest/foundation/windows10')
+          $identity = $manifest.SelectSingleNode('/f:Package/f:Identity', $ns)
+          if ($identity.Name -ne '48997GoLive.GoLiveEdit24Ch' -or $identity.Publisher -ne $publisher -or $identity.Version -ne '0.3.162.0') { throw 'Package identity does not match Partner Center.' }
+          foreach ($asset in @('StoreLogo.png','Square150x150Logo.png','Square44x44Logo.png')) {
+            if (-not (Test-Path (Join-Path $roundTrip ('Assets\' + $asset)))) { throw "Missing packaged tile asset $asset" }
+          }
+          Write-Host "MSIX verified. EXE SHA-256: $((Get-FileHash $exe -Algorithm SHA256).Hash)"
+          Remove-Item -LiteralPath $cer -Force
+          Remove-Item -LiteralPath "Cert:\CurrentUser\My\$($cert.Thumbprint)" -Force
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GoLiveEdit-24Ch-Store-MSIX-v0.3.162
+          path: artifacts/GoLiveEdit-24Ch-v0.3.162-x64.msix
+          if-no-files-found: error
+          retention-days: 14
