@@ -44,18 +44,28 @@ GoLive Edit 24 Ch is a Windows mixing desk for live bands, rehearsals, recording
 
 ## About this release
 
-This is the **24-channel Windows edition, v0.3.162**. It is a separate release from the 2-channel GoLive Edit app; check the edition name and channel count before downloading.
+This is the **GoLive Edit 24 Ch v0.3.162 release**. It includes the Windows edition and an experimental macOS build. GoLive Edit 2 Ch is a separate app; check the edition name and channel count before downloading.
+
+### Windows x64
 
 - [Download the Windows app](https://github.com/Parker-009d/GoLive-Edit/releases/download/v0.3.162/GoLiveEdit-24Ch-v0.3.162-portable.zip)
-- [Release information and source archive](https://github.com/Parker-009d/GoLive-Edit/releases/tag/v0.3.161)
-- [Browse the matching v0.3.161 source](https://github.com/Parker-009d/GoLive-Edit/tree/release/v0.3.161/v0.3.161-source)
+- [Release information](https://github.com/Parker-009d/GoLive-Edit/releases/tag/v0.3.162)
 
-<details>
-<summary>Download verification</summary>
+SHA-256: `e6cb8ca9ae3b468d6084411ca64c7dc42225f989537ab1daf7303cec751747a0`
 
-SHA-256: `07E72BE946C3CF2A72E11EA771276C2291332184CEDE1762D63D224E02601B70`
+### macOS experimental build
 
-</details>
+The universal macOS build targets Intel and Apple Silicon and was compiled and packaged on a GitHub macOS runner. It has not yet been tested on a physical Mac or with an audio interface. It is **unsigned and not notarized**, so Gatekeeper may warn or prevent it from opening. Treat it as an evaluation build.
+
+- [Download the macOS DMG](https://github.com/Parker-009d/GoLive-Edit/releases/download/v0.3.162/GoLive-Edit-24Ch-0.3.162-macOS.dmg)
+- [Download the macOS ZIP](https://github.com/Parker-009d/GoLive-Edit/releases/download/v0.3.162/GoLive-Edit-24Ch-0.3.162-macOS.zip)
+- [Read the Mac port notes](https://github.com/Parker-009d/GoLive-Edit/blob/main/outputs/GoLiveEdit-24Ch-Mac-v0.3.162/README-MAC-PORT.md)
+
+### Source snapshot
+
+The available Windows source snapshot is v0.3.161. Its reuse license has not been selected; contact the creator before redistribution or reuse.
+
+- [Browse the v0.3.161 source](https://github.com/Parker-009d/GoLive-Edit/tree/release/v0.3.161/v0.3.161-source)
 
 ## Source and reuse
 
