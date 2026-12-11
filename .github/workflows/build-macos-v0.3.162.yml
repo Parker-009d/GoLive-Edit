@@ -1,0 +1,36 @@
+name: Build GoLive Edit 24 Ch macOS DMG
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "outputs/GoLiveEdit-24Ch-Mac-v0.3.162/**"
+      - ".github/workflows/build-macos-v0.3.162.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract Mac port
+        shell: bash
+        run: |
+          cd outputs/GoLiveEdit-24Ch-Mac-v0.3.162
+          base64 -D -i source.zip.base64 -o source.zip
+          unzip -q source.zip -d src
+          cd src
+          chmod +x package-app.sh
+          ./package-app.sh
+      - name: Upload DMG and ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: GoLive-Edit-24Ch-v0.3.162-macOS
+          path: |
+            outputs/GoLiveEdit-24Ch-Mac-v0.3.162/src/dist/*.dmg
+            outputs/GoLiveEdit-24Ch-Mac-v0.3.162/src/dist/*.zip
+          if-no-files-found: error
+          retention-days: 30
