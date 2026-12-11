@@ -6,10 +6,17 @@ on:
     paths:
       - "outputs/GoLiveEdit-24Ch-Mac-v0.3.162/**"
       - ".github/workflows/build-macos-v0.3.162.yml"
+      - "README.md"
+  push:
+    branches: [main]
+    paths:
+      - "outputs/GoLiveEdit-24Ch-Mac-v0.3.162/**"
+      - ".github/workflows/build-macos-v0.3.162.yml"
+      - "README.md"
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -25,7 +32,8 @@ jobs:
           cd src
           chmod +x package-app.sh
           ./package-app.sh
-      - name: Upload DMG and ZIP
+      - name: Upload build artifact for review
+        if: github.event_name != 'push'
         uses: actions/upload-artifact@v4
         with:
           name: GoLive-Edit-24Ch-v0.3.162-macOS
@@ -34,3 +42,24 @@ jobs:
             outputs/GoLiveEdit-24Ch-Mac-v0.3.162/src/dist/*.zip
           if-no-files-found: error
           retention-days: 30
+      - name: Add Mac downloads to v0.3.162 release
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          dist="outputs/GoLiveEdit-24Ch-Mac-v0.3.162/src/dist"
+          gh release upload v0.3.162 "$dist/GoLive-Edit-24Ch-0.3.162-macOS.dmg" "$dist/GoLive-Edit-24Ch-0.3.162-macOS.zip" --clobber
+          gh release view v0.3.162 --json body --jq .body > "$RUNNER_TEMP/release-notes.md"
+          if ! grep -q '^### macOS experimental build$' "$RUNNER_TEMP/release-notes.md"; then
+            cat >> "$RUNNER_TEMP/release-notes.md" <<'EOF'
+
+          ### macOS experimental build
+
+          Universal Intel and Apple Silicon DMG and ZIP, built on a GitHub macOS runner. This build is unsigned, not notarized, and not yet tested on physical Macs or audio interfaces. For evaluation only.
+
+          - [macOS DMG](https://github.com/Parker-009d/GoLive-Edit/releases/download/v0.3.162/GoLive-Edit-24Ch-0.3.162-macOS.dmg)
+          - [macOS ZIP](https://github.com/Parker-009d/GoLive-Edit/releases/download/v0.3.162/GoLive-Edit-24Ch-0.3.162-macOS.zip)
+          EOF
+          fi
+          gh release edit v0.3.162 --notes-file "$RUNNER_TEMP/release-notes.md"
