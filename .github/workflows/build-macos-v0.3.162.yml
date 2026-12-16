@@ -6,13 +6,11 @@ on:
     paths:
       - "outputs/GoLiveEdit-24Ch-Mac-v0.3.162/**"
       - ".github/workflows/build-macos-v0.3.162.yml"
-      - "README.md"
   push:
     branches: [main]
     paths:
       - "outputs/GoLiveEdit-24Ch-Mac-v0.3.162/**"
       - ".github/workflows/build-macos-v0.3.162.yml"
-      - "README.md"
   workflow_dispatch:
 
 permissions:
