@@ -9,7 +9,6 @@ GoLive Edit 24 Ch is a Windows mixing desk for live bands, rehearsals, recording
 - [GoLive Edit 2 Ch — v0.2.4 (Windows x64)](https://github.com/Parker-009d/GoLive-Edit/releases/tag/v0.2.4) — compact two-input edition.
 - [Compare the editions](https://parker-009d.github.io/GoLive-Edit/)
 
-
 ![GoLive Edit 24 Ch mixer workspace, showing the processor area, Local Live controls, 24 channel strips, and stereo master](docs/images/golive-edit-24ch-overview.jpg)
 
 *Workspace preview: the preview harness supplies sample device status and meter activity. Connect an audio interface in the Windows app to use live audio and meters.*
@@ -44,7 +43,7 @@ GoLive Edit 24 Ch is a Windows mixing desk for live bands, rehearsals, recording
 
 ## About this release
 
-This is the **GoLive Edit 24 Ch v0.3.162 release**. It includes the Windows edition and an experimental macOS build. GoLive Edit 2 Ch is a separate app; check the edition name and channel count before downloading.
+The Windows edition is **GoLive Edit 24 Ch v0.3.162**. The experimental macOS build is published separately as **v0.3.164**. GoLive Edit 2 Ch is a separate app; check the edition name and channel count before downloading.
 
 ### Windows x64
 
@@ -55,10 +54,10 @@ SHA-256: `e6cb8ca9ae3b468d6084411ca64c7dc42225f989537ab1daf7303cec751747a0`
 
 ### macOS experimental build
 
-The universal macOS build targets Intel and Apple Silicon and was compiled and packaged on a GitHub macOS runner. It has not yet been tested on a physical Mac or with an audio interface. It is **unsigned and not notarized**, so Gatekeeper may warn or prevent it from opening. Treat it as an evaluation build.
+The universal macOS v0.3.164 build targets Intel and Apple Silicon and was compiled and packaged on a GitHub macOS runner. It has not yet been tested on a physical Mac or with an audio interface. It is **unsigned and not notarized**, so Gatekeeper may warn or prevent it from opening. Treat it as an evaluation build.
 
-- [Download the macOS DMG](https://github.com/Parker-009d/GoLive-Edit/releases/download/v0.3.162/GoLive-Edit-24Ch-0.3.162-macOS.dmg)
-- [Download the macOS ZIP](https://github.com/Parker-009d/GoLive-Edit/releases/download/v0.3.162/GoLive-Edit-24Ch-0.3.162-macOS.zip)
+- [Download the macOS DMG](https://github.com/Parker-009d/GoLive-Edit/releases/download/v0.3.164/GoLive-Edit-24Ch-0.3.164-macOS.dmg)
+- [Download the macOS ZIP](https://github.com/Parker-009d/GoLive-Edit/releases/download/v0.3.164/GoLive-Edit-24Ch-0.3.164-macOS.zip)
 - [Read the Mac port notes](https://github.com/Parker-009d/GoLive-Edit/blob/main/outputs/GoLiveEdit-24Ch-Mac-v0.3.162/README-MAC-PORT.md)
 
 ### Source snapshot
@@ -82,5 +81,3 @@ If something does not work as expected, [open an issue](https://github.com/Parke
 ---
 
 **GoLive Edit 24 Ch** · A mixing workspace for the people making the sound.
-
-
