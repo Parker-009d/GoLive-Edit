@@ -1,4 +1,4 @@
-name: Build GoLive Edit 24 Ch macOS DMG v0.3.163
+name: Build GoLive Edit 24 Ch macOS DMG v0.3.164
 
 on:
   pull_request:
@@ -35,7 +35,7 @@ jobs:
       - name: Upload macOS build artifact
         uses: actions/upload-artifact@v4
         with:
-          name: GoLive-Edit-24Ch-v0.3.163-macOS
+          name: GoLive-Edit-24Ch-v0.3.164-macOS
           path: |
             outputs/GoLiveEdit-24Ch-Mac-v0.3.162/src/dist/*.dmg
             outputs/GoLiveEdit-24Ch-Mac-v0.3.162/src/dist/*.zip
