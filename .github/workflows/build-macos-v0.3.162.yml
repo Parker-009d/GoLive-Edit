@@ -6,11 +6,13 @@ on:
     paths:
       - "outputs/GoLiveEdit-24Ch-Mac-v0.3.162/**"
       - ".github/workflows/build-macos-v0.3.162.yml"
+      - "README.md"
   push:
     branches: [main]
     paths:
       - "outputs/GoLiveEdit-24Ch-Mac-v0.3.162/**"
       - ".github/workflows/build-macos-v0.3.162.yml"
+      - "README.md"
   workflow_dispatch:
 
 permissions:
@@ -18,7 +20,7 @@ permissions:
 
 jobs:
   build:
-    runs-on: macos-15-intel
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
       - name: Extract Mac port
