@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GoLive Edit Audio Mixer for Windows | 2-Channel &amp; 24-Channel</title>
-  <meta name="description" content="GoLive Edit is a Windows audio mixer by Alex Parker at GoLive. Choose the 2-channel or 24-channel edition for bands, recording, streams, OBS and phone control.">
+  <title>GoLive Edit | Audio Mixer for Live Sound, Recording &amp; Streaming</title>
+  <meta name="description" content="A practical audio mixer for bands, recording and streaming. Choose 2 or 24 channels on Windows, plus an experimental universal macOS build.">
   <meta name="theme-color" content="#10131b">
   <meta name="author" content="Alex Parker">
   <meta name="application-name" content="GoLive Edit">
   <link rel="canonical" href="https://parker-009d.github.io/GoLive-Edit/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="GoLive Edit — 2-Channel and 24-Channel Windows Audio Mixer">
-  <meta property="og:description" content="A Windows mixer for live bands, recording and streaming, developed by Alex Parker under GoLive. Available in 2-channel and 24-channel editions.">
+  <meta property="og:title" content="GoLive Edit — Audio Mixer for Live Sound, Recording &amp; Streaming">
+  <meta property="og:description" content="A practical audio mixer for bands, recording and streaming. Choose 2 or 24 channels on Windows, plus an experimental universal macOS build.">
   <meta property="og:url" content="https://parker-009d.github.io/GoLive-Edit/">
   <meta property="og:image" content="https://parker-009d.github.io/GoLive-Edit/signal-flow.gif">
   <meta name="twitter:card" content="summary_large_image">
@@ -59,16 +59,66 @@
     :root{color-scheme:dark;--bg:#10131b;--panel:#181d29;--line:#30394b;--text:#f5f7fb;--muted:#b7c0d0;--blue:#77aaff;--cyan:#62e0dc;--purple:#c2a1ff;--orange:#ffbd7b}
     *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#263b62 0,transparent 55%),var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:inherit}a:focus-visible{outline:3px solid var(--cyan);outline-offset:4px}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}header{padding:22px 0;border-bottom:1px solid #ffffff18}.nav{display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{font-weight:800;letter-spacing:.04em}.brand span{color:var(--cyan)}.nav a{color:var(--muted);text-decoration:none;font-size:.94rem}.navlinks{display:flex;gap:22px;flex-wrap:wrap}.hero{padding:86px 0 64px;text-align:center}.eyebrow{display:inline-flex;border:1px solid #ffffff25;border-radius:99px;padding:5px 14px;color:var(--cyan);font-size:.82rem;letter-spacing:.09em;text-transform:uppercase}.hero h1{max-width:850px;margin:22px auto 16px;font-size:clamp(2.6rem,7vw,5rem);line-height:1.03;letter-spacing:-.055em}.hero h1 em{font-style:normal;color:var(--cyan)}.hero p{max-width:760px;margin:0 auto;color:var(--muted);font-size:1.16rem}.actions{display:flex;justify-content:center;gap:13px;flex-wrap:wrap;margin:30px 0 12px}.button{display:inline-flex;align-items:center;justify-content:center;padding:12px 20px;border-radius:9px;text-decoration:none;font-weight:750;border:1px solid #ffffff30}.button.primary{background:linear-gradient(120deg,#5288ff,#5ccef0);color:#08111e;border:0}.button:hover{transform:translateY(-1px)}.small{font-size:.9rem;color:var(--muted)}.section{padding:56px 0}.section h2{font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.14;letter-spacing:-.035em;margin:0 0 12px}.lead{color:var(--muted);max-width:760px;margin:0 0 28px}.flow{border:1px solid var(--line);background:#090c13;border-radius:16px;padding:12px;overflow:hidden;box-shadow:0 20px 80px #0005}.flow img{display:block;width:100%;height:auto;border-radius:9px}.caption{font-size:.9rem;color:var(--muted);margin:10px 4px 2px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{background:linear-gradient(145deg,#1c2331,#151923);border:1px solid var(--line);border-radius:14px;padding:22px}.card .icon{font-size:1.45rem}.card h3{margin:10px 0 5px;font-size:1.1rem}.card p{margin:0;color:var(--muted);font-size:.96rem}.paths{display:grid;grid-template-columns:1fr 1fr;gap:18px}.path{padding:25px;border:1px solid var(--line);border-radius:14px;background:#181d29}.path h3{margin:0 0 7px}.path p{color:var(--muted);margin:0}.chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:17px;color:#dce6f7;font-size:.88rem}.chain span{padding:5px 8px;border-radius:7px;background:#ffffff0d;border:1px solid #ffffff18}.chain b{color:var(--cyan)}.download{text-align:center;padding:54px 24px;border:1px solid #45618a;border-radius:18px;background:linear-gradient(125deg,#1d2d49,#1a2030 70%)}.download p{color:var(--muted);margin:8px auto 20px;max-width:700px}.download .actions{margin-bottom:0}.fineprint{max-width:800px;margin:18px auto 0;color:#aeb8c9;font-size:.84rem}footer{margin-top:54px;border-top:1px solid #ffffff18;padding:25px 0 36px;color:var(--muted);font-size:.9rem}.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}footer a{color:#dce6f7}@media(max-width:760px){.hero{padding:62px 0 45px}.grid{grid-template-columns:1fr 1fr}.paths{grid-template-columns:1fr}.nav{align-items:flex-start;flex-direction:column}.navlinks{gap:14px}.section{padding:42px 0}}@media(max-width:500px){.grid{grid-template-columns:1fr}.wrap{width:min(100% - 28px,1120px)}.hero h1{font-size:2.65rem}}
   </style>
+  <style>
+    .site-header{position:sticky;top:0;z-index:20;background:rgba(16,19,27,.88);backdrop-filter:blur(18px);border-bottom-color:#ffffff16}
+    .site-header .nav{min-height:68px;flex-direction:row;align-items:center}
+    .brand{display:flex;align-items:center;gap:10px;white-space:nowrap;letter-spacing:-.02em}
+    .brand .brand-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(145deg,#66e1dd,#80aaff);color:#101722;font-size:1.06rem;font-weight:900;letter-spacing:-.08em;box-shadow:0 5px 22px #62e0dc30}
+    .brand-name>span{color:var(--cyan)}
+    .navlinks{align-items:center;gap:20px}
+    .navlinks a{transition:color .18s ease}
+    .navlinks a:hover{color:#fff}
+    .hero{padding:66px 0 82px;text-align:left;position:relative}
+    .hero-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:center;gap:52px}
+    .hero-copy{max-width:560px}
+    .hero .eyebrow{align-items:center;gap:9px;padding:7px 12px;color:#d5dded;font-size:.75rem;letter-spacing:.1em;background:#ffffff06}
+    .hero .eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px #62e0dc99}
+    .hero h1{max-width:600px;margin:22px 0 19px;font-size:clamp(3.1rem,5.4vw,5rem);line-height:.99;letter-spacing:-.065em}
+    .hero h1 em{background:linear-gradient(100deg,#67e0dc,#84adff 85%);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero p{max-width:550px;margin:0;color:#c2cada;font-size:1.08rem;line-height:1.75}
+    .edition-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:19px}
+    .edition-tags span{border:1px solid #ffffff1a;border-radius:999px;background:#ffffff07;padding:5px 10px;color:#d4dbea;font-size:.78rem;letter-spacing:.01em}
+    .hero-actions{justify-content:flex-start;margin:27px 0 20px}
+    .hero .button{min-height:46px;padding:12px 18px}
+    .hero .button.primary{box-shadow:0 10px 30px #579aff35}
+    .hero .button:not(.primary){background:#ffffff06}
+    .hero-note{display:flex;align-items:center;gap:10px;color:#aeb9ca;font-size:.88rem}
+    .hero-note:before{content:"";width:22px;height:1px;background:var(--cyan)}
+    .hero-visual{position:relative;padding:15px;border:1px solid #ffffff1b;border-radius:18px;background:linear-gradient(145deg,#202a3c,#121722 70%);box-shadow:0 28px 80px #0008,0 0 60px #548dff12}
+    .hero-window{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 3px 13px;color:#e7ecf5;font-size:.82rem}
+    .hero-window-title{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.015em}
+    .window-lights{display:flex;gap:5px}
+    .window-lights i{display:block;width:7px;height:7px;border-radius:50%;background:#fb7185}
+    .window-lights i:nth-child(2){background:#fbbf24}.window-lights i:nth-child(3){background:#62e0dc}
+    .hero-window-label{border:1px solid #ffffff18;border-radius:999px;padding:4px 8px;color:#aebad0;font-size:.66rem;letter-spacing:.09em}
+    .hero-image{display:block;width:100%;height:auto;border:1px solid #ffffff18;border-radius:10px;background:#090b10}
+    .hero-visual-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 4px 1px;color:#aeb9ca;font-size:.77rem}
+    .hero-visual-footer strong{color:#eef3fb;font-size:.84rem}
+    .hero-visual-footer span:last-child{color:#93a3bd;text-align:right}
+    @media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:34px}.hero-copy{max-width:680px}.hero p{max-width:650px}.hero-visual{max-width:720px;width:100%;margin:auto}.hero{padding-top:54px}}
+    @media(max-width:760px){.site-header .nav{align-items:flex-start;flex-direction:column;gap:12px;padding:13px 0}.navlinks{gap:10px 16px}.hero{padding:44px 0 58px}.hero-grid{gap:27px}.hero h1{font-size:clamp(2.8rem,10vw,4rem)}.hero p{font-size:1rem}.hero-visual{padding:10px}.hero-visual-footer{align-items:flex-start;flex-direction:column;gap:3px}.hero-visual-footer span:last-child{text-align:left}}
+    @media(prefers-reduced-motion:reduce){.navlinks a,.button{transition:none}}
+  </style>
 </head>
 <body>
-  <header><div class="wrap nav"><a class="brand" href="#top" aria-label="GoLive Edit home">Go<span>Live</span> Edit</a><nav class="navlinks" aria-label="Main navigation"><a href="#editions">Editions</a><a href="#workflow">How it works</a><a href="#features">Features</a><a href="#creator">About Alex Parker</a><a href="#downloads">Downloads</a><a href="https://github.com/Parker-009d/GoLive-Edit">GitHub</a></nav></div></header>
+  <header class="site-header"><div class="wrap nav site-nav"><a class="brand" href="#top" aria-label="GoLive Edit home"><span class="brand-mark" aria-hidden="true">G</span><span class="brand-name">Go<span>Live</span> Edit</span></a><nav class="navlinks" aria-label="Main navigation"><a href="#editions">Editions</a><a href="#workflow">How it works</a><a href="#features">Features</a><a href="#creator">About Alex Parker</a><a href="#downloads">Downloads</a><a href="https://github.com/Parker-009d/GoLive-Edit">GitHub</a></nav></div></header>
   <main id="top">
     <section class="hero wrap">
-      <span class="eyebrow">A Windows mixer from GoLive</span>
-      <h1>Shape your sound,<br><em>own the mix.</em></h1>
-      <p>GoLive Edit is an audio mixer for live bands, recording sessions, rehearsals, and streams. Choose the 2-channel or 24-channel edition to shape sources with gate, parametric EQ, compression, and effects; record stereo WAV, control OBS, and adjust supported controls from a paired phone.</p>
-      <div class="actions"><a class="button primary" href="https://github.com/Parker-009d/GoLive-Edit/releases/latest">Get GoLive Edit</a><a class="button" href="#workflow">See the signal flow</a></div>
-      <div class="small">Developed by Alex Parker under GoLive for musicians, streamers, podcasters, and sound engineers.</div>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Audio tools for live sound and creators</span>
+          <h1>Bring every source<br>into <em>focus.</em></h1>
+          <p>GoLive Edit brings channel processing, effects, and mix control into one clear workspace for bands, recording sessions, and streams.</p>
+          <div class="edition-tags" aria-label="Available editions"><span>2-channel</span><span>24-channel</span><span>Windows · macOS experimental</span></div>
+          <div class="actions hero-actions"><a class="button primary" href="#editions">Explore the editions</a><a class="button" href="https://github.com/Parker-009d/GoLive-Edit/releases/latest">Get the latest release</a></div>
+          <div class="hero-note">Designed by Alex Parker · GoLive</div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-window"><span class="hero-window-title"><span class="window-lights" aria-hidden="true"><i></i><i></i><i></i></span>GoLive Edit · 24 Ch</span><span class="hero-window-label">MIXER VIEW</span></div>
+          <img class="hero-image" src="images/golive-edit-24ch-overview.jpg" width="960" height="540" alt="GoLive Edit 24-channel mixer interface with channel strips, processing controls, and stereo master">
+          <div class="hero-visual-footer"><strong>One view. The whole mix.</strong><span>Gate · EQ · Compression · FX</span></div>
+        </div>
+      </div>
     </section>
     <section class="section wrap" id="editions">
       <h2>Two editions. One GoLive mixer family.</h2>
@@ -112,3 +162,4 @@
   <footer><div class="wrap foot"><span>© 2026 Alex Parker · GoLive Edit</span><span><a href="https://github.com/Parker-009d/GoLive-Edit/issues">Feedback and support</a> · <a href="https://github.com/Parker-009d/GoLive-Edit/releases/latest">Releases</a></span></div></footer>
 </body>
 </html>
+
