@@ -71,7 +71,7 @@
     document.getElementById("downloads").textContent=fmt(total);
     document.getElementById("download-note").textContent=fmt(assets.length)+" attached files across "+releases.length+" releases · downloads, not installs";
     const win=releases.find(r=>/Windows/i.test(r.name||"")&&(r.name||"").includes("24 Ch"));
-    const winAssets=(win?.assets||[]).filter(a=>/windows|portable|\\.exe$|\\.msi$/i.test(a.name||"")&&!/macos|darwin/i.test(a.name||""));
+    const winAssets=(win?.assets||[]).filter(a=>/windows|portable|\.exe$|\.msi$/i.test(a.name||"")&&!/macos|darwin/i.test(a.name||""));
     const winDownloads=winAssets.reduce((n,a)=>n+(a.download_count||0),0);
     document.getElementById("windows-version").textContent=win?win.tag_name.replace(/^v/,""):"—";
     document.getElementById("windows-note").textContent=win?fmt(winDownloads)+" Windows package-file downloads · not verified installs":"No Windows 24 Ch release found";
@@ -84,7 +84,7 @@
     document.getElementById("validation-status").textContent=labels.includes("Validation-Completed")?"Passed · Validation-Completed":"No validation pass label";
     document.getElementById("cla-status").textContent=labels.includes("Needs-CLA")?"Action needed · CLA not recorded":"Signed / no outstanding CLA label";
     document.getElementById("approval-status").textContent=pr.merged?"Approved and merged":pr.state==="open"?"Awaiting maintainer approval":"No open review required";
-    const rows=releases.slice(0,10).map(r=>{const n=(r.assets||[]).reduce((v,a)=>v+(a.download_count||0),0);const name=r.name||r.tag_name;const platforms=new Set((r.assets||[]).flatMap(a=>{const filename=a.name||"";const found=[];if(/macos|darwin|\\.dmg$/i.test(filename))found.push("macOS");if(/windows|portable|\\.exe$|\\.msi$/i.test(filename))found.push("Windows");return found}));const platform=platforms.size>1?"Mixed":platforms.size===1?[...platforms][0]:"Other";return {r,n,name,platform}});
+    const rows=releases.slice(0,10).map(r=>{const n=(r.assets||[]).reduce((v,a)=>v+(a.download_count||0),0);const name=r.name||r.tag_name;const platforms=new Set((r.assets||[]).flatMap(a=>{const filename=a.name||"";const found=[];if(/macos|darwin|\.dmg$/i.test(filename))found.push("macOS");if(/windows|portable|\.exe$|\.msi$/i.test(filename))found.push("Windows");return found}));const platform=platforms.size>1?"Mixed":platforms.size===1?[...platforms][0]:"Other";return {r,n,name,platform}});
     document.getElementById("release-table").innerHTML=rows.map(x=>'<tr><td><div class="release-title">'+esc(x.name)+'</div><div class="release-version">'+esc(x.r.tag_name)+'</div></td><td><span class="platform">'+esc(x.platform)+'</span></td><td>'+niceDate(x.r.published_at)+'</td><td class="assetcount">'+fmt(x.n)+'</td></tr>').join("")||'<tr><td colspan="4">No published releases found.</td></tr>';
     const top=rows.slice(0,6),max=Math.max(1,...top.map(x=>x.n));
     document.getElementById("release-bars").innerHTML=top.map(x=>'<div class="barrow"><div class="barlabel" title="'+esc(x.name)+'">'+esc(x.r.tag_name)+'</div><div class="bartrack"><div class="barfill" style="--w:'+Math.max(1,x.n/max*100)+'%"></div></div><div class="barvalue">'+fmt(x.n)+'</div></div>').join("")||'<div class="empty">No release data found.</div>';
