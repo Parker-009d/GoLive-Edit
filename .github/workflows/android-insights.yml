@@ -1,0 +1,49 @@
+name: Build GoLive Insights Android APK
+
+on:
+  pull_request:
+    paths:
+      - 'android-insights/**'
+      - '.github/workflows/android-insights.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'android-insights/**'
+      - '.github/workflows/android-insights.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+      - name: Install Android platform
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Build installable APK
+        working-directory: android-insights
+        run: gradle --no-daemon assembleDebug
+      - name: Publish APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: GoLive-Insights-Android-1.0.0
+          path: android-insights/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
+
