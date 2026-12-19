@@ -1,0 +1,17 @@
+{
+  "id": "./insights.html",
+  "name": "GoLive Edit Insights",
+  "short_name": "GoLive Insights",
+  "description": "Release, WinGet, and Microsoft Store analytics for GoLive Edit.",
+  "start_url": "./insights.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b1220",
+  "theme_color": "#101b30",
+  "icons": [
+    { "src": "./insights-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./insights-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
+
